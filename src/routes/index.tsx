@@ -90,7 +90,7 @@ function Index() {
           </Reveal>
           <Reveal delay={260}>
             <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-              Hi, I'm Emmanuel Ogar — a full-stack software engineer from Ghana. I turn ideas into fast, polished products, from AI agents to tools people rely on every day.
+              Hi, I'm Emmanuel Ogar — a full-stack software engineer. I turn ideas into fast, polished products, from AI agents to tools people rely on every day.
             </p>
           </Reveal>
           <Reveal delay={400}>
