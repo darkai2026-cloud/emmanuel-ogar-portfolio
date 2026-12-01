@@ -1,4 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
+import calvrasShot from "@/assets/calvras.jpg.asset.json";
+import dueotterShot from "@/assets/dueotter.jpg.asset.json";
+import examglowShot from "@/assets/examglow.jpg.asset.json";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 export const Route = createFileRoute("/")({
@@ -17,14 +20,20 @@ export const Route = createFileRoute("/")({
 
 const EMAIL = "hey.shikari@gmail.com";
 const PHONE = "+233 248191726";
+const WHATSAPP = "https://wa.me/233248191726";
 
 const projects = [
-  { name: "Calvras", url: "https://calvras.com", tag: "Coding agent", line: "Code that writes itself.", desc: "An AI coding agent that reads your codebase, plans changes and ships working code beside you.", tone: "bg-tone-1" },
-  { name: "DueOtter", url: "https://dueotter.com", tag: "Invoicing", line: "Get paid. Faster.", desc: "Create, send and track invoices and payments — without the spreadsheet mess.", tone: "bg-tone-2" },
-  { name: "ExamGlow", url: "https://examglow.com", tag: "Education", line: "Study smarter.", desc: "A study platform that helps students prepare for exams with focused practice and revision.", tone: "bg-tone-3" },
+  { name: "Calvras", url: "https://calvras.com", shot: calvrasShot.url, tag: "Coding agent", line: "Code that writes itself.", desc: "An AI coding agent that reads your codebase, plans changes and ships working code beside you.", tone: "bg-tone-1" },
+  { name: "DueOtter", url: "https://dueotter.com", shot: dueotterShot.url, tag: "Invoicing", line: "Get paid. Faster.", desc: "Create, send and track invoices and payments — without the spreadsheet mess.", tone: "bg-tone-2" },
+  { name: "ExamGlow", url: "https://examglow.com", shot: examglowShot.url, tag: "Education", line: "Study smarter.", desc: "A study platform that helps students prepare for exams with focused practice and revision.", tone: "bg-tone-3" },
 ];
 
-const stack = ["React", "TypeScript", "Next.js", "Node.js", "Tailwind CSS", "PostgreSQL", "APIs", "LLM tooling"];
+const stack = [
+  { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "Go", "Java", "PHP", "SQL", "HTML & CSS", "Bash"] },
+  { group: "Frontend", items: ["React", "Next.js", "React Native", "Vite", "Tailwind CSS", "Framer Motion", "Redux", "TanStack"] },
+  { group: "Backend & data", items: ["Node.js", "Express", "Supabase", "PostgreSQL", "Firebase", "MongoDB", "Redis", "Prisma", "REST", "GraphQL"] },
+  { group: "AI & tools", items: ["LLM APIs", "AI agents", "Docker", "Git", "Vercel", "AWS", "Stripe", "Cloudflare"] },
+];
 
 function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -81,13 +90,13 @@ function Index() {
           </Reveal>
           <Reveal delay={260}>
             <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-              Hi, I'm Emmanuel. A coding agent, an invoicing system, a study platform — designed, built and shipped with React.
+              Hi, I'm Emmanuel Ogar — a full-stack software engineer from Ghana. I turn ideas into fast, polished products, from AI agents to tools people rely on every day.
             </p>
           </Reveal>
           <Reveal delay={400}>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
               <a href="#work" className="rounded-full bg-primary px-7 py-3 text-sm font-medium text-primary-foreground transition-transform duration-300 hover:scale-[1.04] active:scale-95">See my work</a>
-              <a href={`mailto:${EMAIL}`} className="group text-sm font-medium text-foreground">Get in touch <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">›</span></a>
+              <a href={WHATSAPP} target="_blank" rel="noreferrer" className="group text-sm font-medium text-foreground">Chat on WhatsApp <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">›</span></a>
             </div>
           </Reveal>
         </section>
@@ -111,13 +120,7 @@ function Index() {
                       <span className="h-2.5 w-2.5 rounded-full bg-dot" /><span className="h-2.5 w-2.5 rounded-full bg-dot" /><span className="h-2.5 w-2.5 rounded-full bg-dot" />
                       <span className="mx-auto rounded-md bg-secondary px-3 py-1 text-[11px] text-muted-foreground">{p.url.replace("https://", "")}</span>
                     </div>
-                    <div className="space-y-3 p-6 pb-14 text-left">
-                      <div className="h-3 w-1/3 rounded-full bg-secondary" />
-                      <div className="h-3 w-2/3 rounded-full bg-secondary" />
-                      <div className="grid grid-cols-3 gap-3 pt-3">
-                        <div className="h-16 rounded-xl bg-secondary" /><div className="h-16 rounded-xl bg-secondary" /><div className="h-16 rounded-xl bg-secondary" />
-                      </div>
-                    </div>
+                    <img src={p.shot} alt={`${p.name} website`} loading="lazy" width={1440} height={900} className="block aspect-[16/10] w-full object-cover object-top" />
                   </div>
                 </a>
               </Reveal>
@@ -131,10 +134,17 @@ function Index() {
               I care about the details — <span className="text-muted-foreground">fast interfaces, clean code and products that feel effortless.</span>
             </p>
           </Reveal>
-          <div className="mt-14 flex flex-wrap gap-3">
-            {stack.map((s, i) => (
-              <Reveal key={s} delay={i * 50}>
-                <span className="inline-block rounded-full bg-secondary px-5 py-2.5 text-sm font-medium transition-colors duration-300 hover:bg-primary hover:text-primary-foreground">{s}</span>
+          <div className="mt-14 space-y-10">
+            {stack.map((g) => (
+              <Reveal key={g.group}>
+                <div className="grid gap-4 border-t border-border pt-6 md:grid-cols-[200px_1fr]">
+                  <h3 className="text-sm font-semibold">{g.group}</h3>
+                  <div className="flex flex-wrap gap-2.5">
+                    {g.items.map((s) => (
+                      <span key={s} className="rounded-full bg-secondary px-4 py-2 text-sm font-medium transition-colors duration-300 hover:bg-primary hover:text-primary-foreground">{s}</span>
+                    ))}
+                  </div>
+                </div>
               </Reveal>
             ))}
           </div>
@@ -143,8 +153,9 @@ function Index() {
         <section id="contact" className="scroll-mt-12 bg-inverse px-5 py-28 text-center text-inverse-foreground">
           <Reveal><h2 className="text-4xl font-semibold tracking-tight sm:text-7xl">Let's build something.</h2></Reveal>
           <Reveal delay={150}>
-            <div className="mx-auto mt-12 flex max-w-lg flex-col gap-3 sm:flex-row sm:justify-center">
+            <div className="mx-auto mt-12 flex max-w-2xl flex-col gap-3 sm:flex-row sm:justify-center">
               <a href={`mailto:${EMAIL}`} className="rounded-full bg-inverse-foreground px-7 py-3.5 text-sm font-medium text-inverse transition-transform duration-300 hover:scale-[1.04]">{EMAIL}</a>
+              <a href={WHATSAPP} target="_blank" rel="noreferrer" className="rounded-full border border-inverse-muted px-7 py-3.5 text-sm font-medium transition-colors duration-300 hover:bg-inverse-foreground hover:text-inverse">WhatsApp</a>
               <a href={`tel:${PHONE.replace(/\s/g, "")}`} className="rounded-full border border-inverse-muted px-7 py-3.5 text-sm font-medium transition-colors duration-300 hover:bg-inverse-foreground hover:text-inverse">{PHONE}</a>
             </div>
           </Reveal>
