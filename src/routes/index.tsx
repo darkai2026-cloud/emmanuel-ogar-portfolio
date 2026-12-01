@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import calvrasShot from "@/assets/calvras.jpg.asset.json";
-import dueotterShot from "@/assets/dueotter.jpg.asset.json";
-import examglowShot from "@/assets/examglow.jpg.asset.json";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+
+const calvrasShot = { url: "/shots/calvras.jpg" };
+const dueotterShot = { url: "/shots/dueotter.jpg" };
+const examglowShot = { url: "/shots/examglow.jpg" };
 
 export const Route = createFileRoute("/")({
   head: () => ({
